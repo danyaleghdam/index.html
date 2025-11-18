@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروپوزال طراحی وب‌سایت فروشگاهی | ASTEXShop.ir</title>
+    <style>
+        :root {
+            --primary: #2c5530;
+            --secondary: #4a7c59;
+            --accent: #8d6b94;
+            --light: #f8f9fa;
+            --dark: #2b2b2b;
+            --gold: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'dana', 'Segoe UI', Tahoma, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* هدر */
+        .proposal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .brand-name {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .proposal-title {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .client-name {
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 10px;
+        }
+        
+        /* بخش‌ها */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        /* معرفی پروژه */
+        .project-intro {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+        }
+        
+        .intro-image {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            height: 200px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* امکانات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px 25px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        /* جدول زمانی */
+        .timeline {
+            position: relative;
+            margin-top: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 3px;
+            height: 100%;
+            background: var(--secondary);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            width: 45%;
+            border: 2px solid var(--light);
+        }
+        
+        .timeline-content.left {
+            text-align: left;
+        }
+        
+        .timeline-content.right {
+            text-align: right;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--secondary);
+            z-index: 2;
+        }
+        
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .timeline-duration {
+            background: var(--light);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        /* پکیج‌های قیمت */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.popular {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular::before {
+            content: 'پیشنهاد ویژه';
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            background: var(--gold);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .pricing-name {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .pricing-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+        
+        .pricing-btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        /* موارد تحویلی */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .deliverable-item {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .deliverable-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* نتیجه‌گیری */
+        .conclusion {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        
+        .conclusion-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* فوتر */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 70px;
+            text-align: center;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .contact-item h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* رسپانسیو */
+        @media (max-width: 992px) {
+            .project-intro {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                right: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-content {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .timeline-dot {
+                right: 30px;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .proposal-header {
+                padding: 40px 0;
+            }
+            
+            .brand-name {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 40px 25px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر پروپوزال -->
+    <header class="proposal-header">
+        <div class="container">
+            <h1 class="brand-name">ASTEXShop.ir</h1>
+            <p class="proposal-title">پروپوزال طراحی وب‌سایت فروشگاهی حرفه‌ای</p>
+            <div class="client-name">گالری پارچه ASTEX</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- معرفی پروژه -->
+        <section class="section" id="introduction">
+            <h2 class="section-title">معرفی پروژه</h2>
+            <div class="project-intro">
+                <div class="intro-text">
+                    <p>هدف از این پروژه، طراحی و راه‌اندازی یک وب‌سایت فروشگاهی حرفه‌ای و مدرن برای گالری پارچه ASTEX با دامنه ASTEXShop.ir می‌باشد. این وب‌سایت با الهام از بهترین نمونه‌های موجود در بازار (همچون LianaTex) اما با امکانات به‌روزتر و کاربرپسندتر توسعه خواهد یافت.</p>
+                    <p>وب‌سایت طراحی شده نه تنها به عنوان یک پلتفرم فروش آنلاین عمل خواهد کرد، بلکه نماینده‌ای دیجیتال از برند ASTEX بوده و اعتبار و حرفه‌ای‌گری این کسب‌وکار را به نمایش خواهد گذاشت.</p>
+                </div>
+                <div class="intro-image">
+                    🛍️
+                </div>
+            </div>
+        </section>
+        
+        <!-- امکانات و قابلیت‌های پیشنهادی -->
+        <section class="section" id="features">
+            <h2 class="section-title">امکانات و قابلیت‌های پیشنهادی</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3 class="feature-title">صفحه اصلی حرفه‌ای</h3>
+                    <p>طراحی جذاب با اسلایدر محصولات ویژه، دسته‌بندی‌های اصلی، محصولات جدید و پربازدید، بنرهای تبلیغاتی و بخش‌های اطلاعاتی</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3 class="feature-title">فروشگاه کامل</h3>
+                    <p>دسته‌بندی‌های چندسطحی، سیستم فیلتر پیشرفته، جستجوی هوشمند، مرتب‌سازی محصولات و نمایش بهینه در دستگاه‌های مختلف</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">صفحه محصول پیشرفته</h3>
+                    <p>گالری تصاویر، توضیحات کامل، مشخصات فنی، قیمت‌گذاری، نظرات کاربران، محصولات مرتبط و پیشنهادات ویژه</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title">پنل مدیریت پیشرفته</h3>
+                    <p>مدیریت محصولات، دسته‌بندی‌ها، سفارشات، کاربران، تخفیف‌ها، موجودی و گزارش‌های تحلیلی پیشرفته</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">سیستم پرداخت و ارسال</h3>
+                    <p>اتصال به درگاه‌های پرداخت معتبر، سیستم کد تخفیف، محاسبه هزینه ارسال، پیگیری سفارش و پنل مدیریت مالی</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">بهینه‌سازی و سئو</h3>
+                    <p>طراحی کاملاً ریسپانسیو، بهینه‌سازی سرعت، ساختار سئو داخلی، نقشه سایت و یکپارچه‌سازی با ابزارهای تحلیل ترافیک</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- مراحل انجام پروژه -->
+        <section class="section" id="timeline">
+            <h2 class="section-title">برنامه زمانی اجرای پروژه</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content left">
+                        <div class="timeline-duration">۲ روز کاری</div>
+                        <h3 class="timeline-title">تحلیل و برنامه‌ریزی</h3>
+                        <p>بررسی دقیق نیازها، تعیین ساختار، برنامه‌ریزی فنی و طراحی وایرفریم</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content right" style="visibility: hidden;"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content left" style="visibility: hidden;"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content right">
+                        <div class="timeline-duration">۴ روز کاری</div>
+                        <h3 class="timeline-title">طراحی UI/UX</h3>
+                        <p>طراحی رابط کاربری حرفه‌ای، تجربه کاربری بهینه و طراحی ریسپانسیو</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content left">
+                        <div class="timeline-duration">۷ روز کاری</div>
+                        <h3 class="timeline-title">توسعه و برنامه‌نویسی</h3>
+                        <p>پیاده‌سازی front-end و back-end، یکپارچه‌سازی سیستم‌ها و امکانات</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content right" style="visibility: hidden;"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content left" style="visibility: hidden;"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content right">
+                        <div class="timeline-duration">۳ روز کاری</div>
+                        <h3 class="timeline-title">تست و بهینه‌سازی</h3>
+                        <p>تست کامل عملکرد، رفع خطاها، بهینه‌سازی سرعت و آماده‌سازی برای راه‌اندازی</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content left">
+                        <div class="timeline-duration">۲ روز کاری</div>
+                        <h3 class="timeline-title">بارگذاری و آموزش</h3>
+                        <p>بارگذاری محصولات اولیه، آموزش مدیریت سایت و راه‌اندازی نهایی</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content right" style="visibility: hidden;"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; background: var(--light); padding: 20px; border-radius: 15px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">مدت کل پروژه: ۱۴–۱۸ روز کاری</h3>
+                <p>زمان‌بندی با توجه به سرعت تأیید طرح‌ها و محتوا توسط کارفرما ممکن است تغییر کند</p>
+            </div>
+        </section>
+        
+        <!-- هزینه‌ها -->
+        <section class="section" id="pricing">
+            <h2 class="section-title">پکیج‌های قیمت‌گذاری</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-name">پکیج پایه</h3>
+                    <div class="pricing-price">۱۲ میلیون تومان</div>
+                    <ul class="pricing-features">
+                        <li>طراحی UI/UX اختصاصی</li>
+                        <li>توسعه فروشگاه پایه</li>
+                        <li>پنل مدیریت استاندارد</li>
+                        <li>اتصال به یک درگاه پرداخت</li>
+                        <li>طراحی ریسپانسیو</li>
+                        <li>پشتیبانی ۳ ماهه</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">درخواست این پکیج</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <h3 class="pricing-name">پکیج حرفه‌ای</h3>
+                    <div class="pricing-price">۱۵ میلیون تومان</div>
+                    <ul class="pricing-features">
+                        <li>همه امکانات پکیج پایه</li>
+                        <li>سیستم فیلتر پیشرفته</li>
+                        <li>گزارش‌های تحلیلی</li>
+                        <li>اتصال به چند درگاه پرداخت</li>
+                        <li>سیستم کد تخفیف پیشرفته</li>
+                        <li>بهینه‌سازی سئو</li>
+                        <li>پشتیبانی ۶ ماهه</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">درخواست این پکیج</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3 class="pricing-name">پکیج VIP</h3>
+                    <div class="pricing-price">۲۰ میلیون تومان</div>
+                    <ul class="pricing-features">
+                        <li>همه امکانات پکیج حرفه‌ای</li>
+                        <li>طراحی UI/UX لوکس</li>
+                        <li>امکانات ویژه مدیریت موجودی</li>
+                        <li>سیستم هوشمند پیشنهاد محصول</li>
+                        <li>یکپارچه‌سازی با شبکه‌های اجتماعی</li>
+                        <li>بهینه‌سازی پیشرفته سرعت</li>
+                        <li>پشتیبانی ۱۲ ماهه</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">درخواست این پکیج</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- موارد تحویلی -->
+        <section class="section" id="deliverables">
+            <h2 class="section-title">موارد تحویلی</h2>
+            <div class="deliverables-grid">
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">🌐</div>
+                    <h3>وب‌سایت کامل و آماده استفاده</h3>
+                    <p>سایت نهایی با تمام امکانات بر روی هاست مورد نظر</p>
+                </div>
+                
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">📱</div>
+                    <h3>پنل مدیریت پیشرفته</h3>
+                    <p>دسترسی کامل به سیستم مدیریت محتوای سایت</p>
+                </div>
+                
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">🎓</div>
+                    <h3>آموزش کامل کار با سایت</h3>
+                    <p>جلسه آموزش آنلاین یا حضوری + مستندات فارسی</p>
+                </div>
+                
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">🔑</div>
+                    <h3>دسترسی کامل به هاست و پنل</h3>
+                    <p>کلیه اطلاعات دسترسی به هاست، دامنه و پنل مدیریت</p>
+                </div>
+                
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">🛡️</div>
+                    <h3>گواهی SSL رایگان</h3>
+                    <p>فعال‌سازی گواهی امنیتی SSL برای سایت</p>
+                </div>
+                
+                <div class="deliverable-item">
+                    <div class="deliverable-icon">📞</div>
+                    <h3>پشتیبانی فنی</h3>
+                    <p>پشتیبانی طبق مدت تعیین شده در پکیج انتخابی</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- نتیجه‌گیری -->
+        <section class="conclusion">
+            <h2 class="conclusion-title">نتیجه نهایی</h2>
+            <p>وب‌سایتی مدرن، سریع و حرفه‌ای که نه تنها به افزایش فروش آنلاین گالری پارچه ASTEX کمک می‌کند، بلکه به عنوان ویترینی دیجیتال، اعتبار و تخصص این برند را به نمایش خواهد گذاشت. با طراحی کاربرپسند و امکانات پیشرفته، تجربه‌ای لذت‌بخش برای مشتریان فراهم خواهد شد.</p>
+        </section>
+    </div>
+    
+    <!-- فوتر و اطلاعات تماس -->
+    <footer id="contact">
+        <div class="container">
+            <h2 style="margin-bottom: 30px; color: var(--gold);">برای شروع پروژه با ما تماس بگیرید</h2>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>تلفن تماس</h3>
+                    <p style="direction: ltr; font-family: monospace; font-size: 1.2rem;">0915 559 7900</p>
+                    <p>دانیال قدمی</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>آدرس ایمیل</h3>
+                    <p style="direction: ltr; font-family: monospace; font-size: 1.1rem;">danialeghdam1993@gmail.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>ساعات کاری</h3>
+                    <p>شنبه تا چهارشنبه: ۹ صبح تا ۶ عصر</p>
+                    <p>پنجشنبه: ۹ صبح تا ۲ بعدازظهر</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>این پروپوزال تا ۳۰ روز اعتبار دارد | © ۱۴۰۳ طراحی شده توسط دانیال قدمی</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
